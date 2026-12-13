@@ -17,9 +17,31 @@ public class DataProviderSQL implements DataProvider {
     private final PlotDataProvider plotDataProvider;
     private final CityProjectData cityProjectData;
 
-    public DataProviderSQL(@NotNull PlotSystemTerra plugin, @NotNull Component successPrefix, int expiryMinute) throws ClassNotFoundException {
-        // Initialize database connection
-        DatabaseConnection.initializeDatabase(DatabaseConfigPaths.getConfig(plugin.getConfig()), true);
+    public DataProviderSQL(@NotNull PlotSystemTerra plugin, @NotNull Component successPrefix, int expiryMinute) {
+        String urlParameter = "";
+        String databaseUrl = plugin.getConfig().getString(DatabaseConfigPaths.DATABASE_URL);
+
+        if (databaseUrl != null) {
+            String[] parts = databaseUrl.split("\\?", 2);
+
+            if (parts.length == 2) {
+                urlParameter = parts[1];
+                plugin.getConfig().set(DatabaseConfigPaths.DATABASE_URL, parts[0]);
+            }
+        }
+
+        databaseUrl = plugin.getConfig().getString(DatabaseConfigPaths.DATABASE_URL);
+
+        if (databaseUrl != null && !databaseUrl.endsWith("/")) {
+            plugin.getConfig().set(DatabaseConfigPaths.DATABASE_URL, plugin.getConfig().getString(DatabaseConfigPaths.DATABASE_URL) + "/");
+        }
+
+        DatabaseConnection.initializeDatabase(
+                DatabaseConfigPaths.getConfig(plugin.getConfig()),
+                true,
+                urlParameter
+        );
+
         plugin.getComponentLogger().info(successPrefix.append(text("Successfully initialized database connection.")));
 
         cityProjectDataProvider = new CityProjectDataProviderSQL();
