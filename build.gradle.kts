@@ -30,8 +30,13 @@ dependencies {
     implementation(libs.com.zaxxer.hikaricp) {
         exclude(group = "org.slf4j")
     }
-    implementation(libs.com.alpsbte.alpslib.alpslib.utils)
-    implementation(libs.com.alpsbte.alpslib.alpslib.io)
+    implementation(libs.com.alpsbte.alpslib.alpslib.utils) {
+        exclude(group = "com.github.cryptomorin")
+    }
+    implementation(libs.com.alpsbte.alpslib.alpslib.io) {
+        exclude(group = "com.github.cryptomorin")
+    }
+    implementation(libs.xseries)
     implementation(libs.com.squareup.okhttp3.okhttp.jvm)
     implementation(libs.org.mariadb.jdbc.mariadb.java.client)
     implementation(libs.com.googlecode.json.simple)
@@ -46,7 +51,7 @@ val versionDetails: groovy.lang.Closure<com.palantir.gradle.gitversion.VersionDe
 val details = versionDetails()
 
 group = "com.alpsbte"
-version = "5.2.0"
+version = "5.2.1" + "-SNAPSHOT" + "+" + details.gitHash
 description = "PlotSystem-Terra"
 java.sourceCompatibility = JavaVersion.VERSION_21
 

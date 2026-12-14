@@ -1,6 +1,6 @@
 [versions]
-com-alpsbte-alpslib-alpslib-io = "1.2.5"
-com-alpsbte-alpslib-alpslib-utils = "1.6.0"
+com-alpsbte-alpslib-alpslib-io = "1.2.6"
+com-alpsbte-alpslib-alpslib-utils = "1.6.1"
 com-alpsbte-canvas = "1.3.2"
 # https://github.com/Arcaniax-Development/HeadDatabase-API/releases
 com-arcaniax-headdatabase-api = "1.3.2"
@@ -10,16 +10,18 @@ com-zaxxer-hikaricp = "7.1.0"
 # @pin newer versions require java 25 what we don't want to require for older versions
 io-papermc-paper-paper-api = "1.21.11-R0.1-SNAPSHOT"
 org-jetbrains-annotations = "26.1.0"
-org-mariadb-jdbc-mariadb-java-client = "3.5.11"
+org-mariadb-jdbc-mariadb-java-client = "4.0.0"
 # https://github.com/GradleUp/shadow/releases
 com-gradleup-shadow = "9.6.1"
 # https://github.com/palantir/gradle-git-version/releases
-com-palantir-git-version = "5.1.0"
+com-palantir-git-version = "5.2.0"
 # https://plugins.gradle.org/plugin/io.freefair.lombok
-io-freefair-lombok = "9.8.2"
+io-freefair-lombok = "9.8.3"
 # https://github.com/IntellectualSites/bom
 com-intellectualsites-bom-bom-newest = "1.56"
 com-googlecode-json-simple = "1.1.1"
+# https://github.com/CryptoMorin/XSeries/releases
+xseries = "14.0.0"
 
 [libraries]
 com-alpsbte-alpslib-alpslib-io = { module = "com.alpsbte.alpslib:alpslib-io", version.ref = "com-alpsbte-alpslib-alpslib-io" }
@@ -33,6 +35,7 @@ org-jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref 
 org-mariadb-jdbc-mariadb-java-client = { module = "org.mariadb.jdbc:mariadb-java-client", version.ref = "org-mariadb-jdbc-mariadb-java-client" }
 com-intellectualsites-bom-bom-newest = { module = "com.intellectualsites.bom:bom-newest", version.ref = "com-intellectualsites-bom-bom-newest" }
 com-googlecode-json-simple = { module = "com.googlecode.json-simple:json-simple", version.ref = "com-googlecode-json-simple" }
+xseries = { module = "com.github.cryptomorin:XSeries", version.ref = "xseries" }
 
 [plugins]
 git-version = { id = "com.palantir.git-version", version.ref = "com-palantir-git-version" }
